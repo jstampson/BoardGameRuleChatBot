@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "game": "Catan",
+        "question": "Can I trade with other players before rolling the dice?",
+        "answer": "No. You must roll the dice for resource production before you can enter the trading phase."
+    },
+    {
+        "id": 2,
+        "game": "Monopoly",
+        "question": "What happens if I land on Go?",
+        "answer": "You collect $200 salary."
+    },
+    {
+        "id": 3,
+        "game": "Carcassonne",
+        "question": "Can I place a meeple on a feature that is already occupied by another player?",
+        "answer": "No. You cannot place a meeple on a feature (city, road, or field) if it is already occupied by one or more meeples, regardless of who they belong to."
+    }
+]

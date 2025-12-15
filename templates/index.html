@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Game Rule ChatBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Simple Toggle Switch Styles injected here for speed, or moved to style.css */
+        .controls-area {
+            padding: 0 20px 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: relative;
+            cursor: pointer;
+            width: 40px;
+            height: 24px;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+            display: inline-block;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #2196F3;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(16px);
+        }
+
+        .label-text {
+            font-size: 0.9em;
+            color: #555;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="main-container">
+        <header>
+            <h1>🎲 RuleMaster AI</h1>
+            <p>Your instant guide to any board game rule.</p>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-history" id="chat-history">
+                <div class="message bot-message">
+                    Hello! I'm your Board Game Rule assistant. Ask me anything about any board game!
+                </div>
+            </div>
+
+            <div class="controls-area">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="search-toggle">
+                    <span class="slider round"></span>
+                    <span class="label-text">Enable Google Search 🌍</span>
+                </label>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="user-input"
+                    placeholder="Type your question here (e.g., 'How does trading work in Catan?')..."
+                    autocomplete="off">
+                <button id="send-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
